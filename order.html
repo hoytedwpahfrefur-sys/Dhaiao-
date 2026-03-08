@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Place an Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWix+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkR4j8e1A1yQrp4l6+z5E2b0Xc2s2m0NQ1xg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <main class="page-shell">
+    <header class="sub-header">
+      <h1>Order a Bot or Website</h1>
+      <a href="index.html" class="ghost-btn">Back</a>
+    </header>
+
+    <section class="form-panel">
+      <form id="orderForm" class="order-form">
+        <label>
+          Service Type
+          <select id="service" required>
+            <option value="Bot">Bot</option>
+            <option value="Website">Website</option>
+          </select>
+        </label>
+        <label>
+          Title
+          <input id="title" type="text" placeholder="Project title" required minlength="3" />
+        </label>
+        <label>
+          Description
+          <textarea id="description" rows="5" placeholder="Describe your request..." required minlength="10"></textarea>
+        </label>
+        <label>
+          Price / Budget
+          <input id="price" type="number" min="1" placeholder="500" required />
+        </label>
+        <button class="cta-btn" type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="status-panel" id="clientStatus"></section>
+  </main>
+
+  <div id="sentModal" class="modal hidden">
+    <div class="modal-card">
+      <i class="fa-solid fa-paper-plane"></i>
+      <h2>Order Sent</h2>
+      <p>Your request is now visible in the admin panel.</p>
+      <button id="closeModal" class="ghost-btn">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
